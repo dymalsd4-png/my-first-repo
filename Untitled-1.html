@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر</title>
+
+<style>
+body{
+    margin:0;
+    background:#f3ede7;
+    font-family:'Segoe UI';
+}
+
+/* الصفحة الرئيسية */
+.main-options{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.option-card{
+    background:#efe6dc;
+    width:260px;
+    border-radius:30px;
+    padding:30px;
+    text-align:center;
+    transition:0.3s;
+}
+.option-card:hover{transform:translateY(-10px);}
+
+.circle{
+    width:80px;height:80px;
+    border-radius:50%;
+    background:#e6d8c8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    margin:auto;
+}
+
+.en-title{color:#aaa;font-style:italic;}
+.description{font-size:14px;color:#6d5b4b;}
+
+/* الأزرار */
+.view-btn,.back,.home,.add{
+    border:none;
+    cursor:pointer;
+    font-family:'Segoe UI';
+}
+
+/* عرض */
+.view-btn{
+    margin-top:10px;
+    padding:10px 15px;
+    background:#6d4c41;
+    color:#fff;
+    border-radius:12px;
+}
+
+/* المنتجات */
+.products{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#fdf6f0;
+    padding:20px;
+    overflow:auto;
+}
+
+.home{
+    background:#3e2723;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.back{
+    background:#fff;
+    color:#6d4c41;
+    padding:10px 18px;
+    border-radius:10px;
+    border:1px solid #6d4c41;
+    margin-bottom:10px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:15px;
+}
+
+.item{
+    background:#fff;
+    padding:10px;
+    border-radius:12px;
+    text-align:center;
+    position:relative;
+}
+
+.item img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.badge{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:linear-gradient(to right,#e6b17a,#b8966e);
+    color:#fff;
+    padding:5px 12px;
+    border-radius:15px;
+    font-size:12px;
+}
+
+.size{font-size:12px;color:#888;}
+.desc{font-size:12px;color:#777;}
+.price{font-weight:bold;}
+
+.add{
+    margin-top:5px;
+    width:100%;
+    padding:8px;
+    background:#8d6e63;
+    color:#fff;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-options">
+
+<div class="option-card">
+<div class="circle">🧴</div>
+<h2>العناية بالشعر</h2>
+<p class="en-title">Hair Care</p>
+<p class="description">منتجات تغذية وترطيب</p>
+<button class="view-btn" onclick="openSection('oils')">عرض المنتجات</button>
+</div>
+
+<div class="option-card">
+<div class="circle">🫧</div>
+<h2>الشامبو والبلسم</h2>
+<p class="en-title">Shampoo & Conditioner</p>
+<p class="description">تنظيف يومي</p>
+<button class="view-btn" onclick="openSection('shampoo')">عرض المنتجات</button>
+</div>
+
+<div class="option-card">
+<div class="circle">💆‍♀️</div>
+<h2>معالجات الشعر</h2>
+<p class="en-title">Hair Treatment</p>
+<p class="description">تقوية الشعر</p>
+<button class="view-btn" onclick="openSection('treatment')">عرض المنتجات</button>
+</div>
+
+</div>
+
+<!-- ===== الزيوت ===== -->
+<div id="oils" class="products">
+<button class="home" onclick="goHome()">الصفحة الرئيسية</button>
+<button class="back" onclick="closeSection()">رجوع</button>
+
+<div class="grid">
+
+<div class="item">
+<span class="badge">الأكثر مبيعًا</span>
+<img src="https://m.media-amazon.com/images/I/71X8Xf8tZIL._AC_SL1500_.jpg">
+<p>زيت الأرغان OGX</p>
+<p class="size">100 مل</p>
+<p class="desc">يغذي ويعطي لمعان</p>
+<p class="price">35 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/71Yv8rX6SLL._AC_SL1500_.jpg">
+<p>كريم كانتو</p>
+<p class="size">300 مل</p>
+<p class="desc">ترطيب عميق</p>
+<p class="price">25 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<span class="badge">الأكثر مبيعًا</span>
+<img src="https://m.media-amazon.com/images/I/71p-VIs-nNL._AC_SL1500_.jpg">
+<p>زيت ميلي</p>
+<p class="size">59 مل</p>
+<p class="desc">يقوي الشعر</p>
+<p class="price">65 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/71Y8Xf8tZIL._AC_SL1500_.jpg">
+<p>زيت اللوز</p>
+<p class="size">150 مل</p>
+<p class="desc">تكثيف الشعر</p>
+<p class="price">28 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/710eS-90ZRL._AC_SL1500_.jpg">
+<p>زيت الجوجوبا</p>
+<p class="size">100 مل</p>
+<p class="desc">ترطيب وحماية</p>
+<p class="price">42 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/71W-u2X89kL._AC_SL1500_.jpg">
+<p>زيت جوز الهند</p>
+<p class="size">200 مل</p>
+<p class="desc">تغذية عميقة</p>
+<p class="price">30 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/61b7L1L+HmL._AC_SL1500_.jpg">
+<p>زيت اللافندر</p>
+<p class="size">30 مل</p>
+<p class="desc">مهدئ للفروة</p>
+<p class="price">40 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/71rIAsH5S-L._AC_SL1500_.jpg">
+<p>فيتامين E</p>
+<p class="size">75 مل</p>
+<p class="desc">تقوية الأطراف</p>
+<p class="price">50 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+</div>
+</div>
+
+<!-- ===== الشامبو ===== -->
+<div id="shampoo" class="products">
+<button class="home" onclick="goHome()">الصفحة الرئيسية</button>
+<button class="back" onclick="closeSection()">رجوع</button>
+
+<div class="grid">
+
+<div class="item">
+<span class="badge">الأكثر مبيعًا</span>
+<img src="https://m.media-amazon.com/images/I/717v8LpXvAL._AC_SL1500_.jpg">
+<p>بانتين</p>
+<p class="size">400 مل</p>
+<p class="desc">تنظيف لطيف</p>
+<p class="price">30 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/81BvS-aWkNL._AC_SL1500_.jpg">
+<p>تريسمي</p>
+<p class="size">400 مل</p>
+<p class="desc">نعومة فائقة</p>
+<p class="price">35 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<span class="badge">الأكثر مبيعًا</span>
+<img src="https://m.media-amazon.com/images/I/81U-45U-ZLL._AC_SL1500_.jpg">
+<p>H&S</p>
+<p class="size">300 مل</p>
+<p class="desc">علاج القشرة</p>
+<p class="price">45 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/81iP74Q2-LL._AC_SL1500_.jpg">
+<p>أرغان</p>
+<p class="size">350 مل</p>
+<p class="desc">ترطيب مكثف</p>
+<p class="price">38 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/71i-y-9-LhL._AC_SL1500_.jpg">
+<p>لوريال</p>
+<p class="size">400 مل</p>
+<p class="desc">إصلاح متكامل</p>
+<p class="price">35 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/61iP74Q2-LL._AC_SL1500_.jpg">
+<p>هيربل</p>
+<p class="size">400 مل</p>
+<p class="desc">خلاصة طبيعية</p>
+<p class="price">32 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/71u96-41fGL._AC_SL1500_.jpg">
+<p>بيوتين</p>
+<p class="size">300 مل</p>
+<p class="desc">كثافة الشعر</p>
+<p class="price">85 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/61SOnGk1E7L._AC_SL1500_.jpg">
+<p>دوف</p>
+<p class="size">400 مل</p>
+<p class="desc">عناية يومية</p>
+<p class="price">25 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+</div>
+</div>
+
+<!-- ===== المعالجات ===== -->
+<div id="treatment" class="products">
+<button class="home" onclick="goHome()">الصفحة الرئيسية</button>
+<button class="back" onclick="closeSection()">رجوع</button>
+
+<div class="grid">
+
+<div class="item">
+<span class="badge">الأكثر مبيعًا</span>
+<img src="https://m.media-amazon.com/images/I/51uIuO7hDCL._AC_SL1000_.jpg">
+<p>أولابلكس 3</p>
+<p class="size">100 مل</p>
+<p class="desc">إصلاح الشعر</p>
+<p class="price">140 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<span class="badge">الأكثر مبيعًا</span>
+<img src="https://m.media-amazon.com/images/I/71v1nZ-1D9L._AC_SL1500_.jpg">
+<p>ماسك شيا</p>
+<p class="size">340 مل</p>
+<p class="desc">ترطيب مكثف</p>
+<p class="price">75 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/51L6A6+9+LL._AC_SL1000_.jpg">
+<p>أوردينري</p>
+<p class="size">60 مل</p>
+<p class="desc">كثافة الشعر</p>
+<p class="price">95 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/61n8xM7p7eL._AC_SL1500_.jpg">
+<p>لوريال</p>
+<p class="size">100 مل</p>
+<p class="desc">لمعان فوري</p>
+<p class="price">42 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/71nZ9n-1D9L._AC_SL1500_.jpg">
+<p>كانتـو</p>
+<p class="size">340 مل</p>
+<p class="desc">علاج عميق</p>
+<p class="price">45 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/51p6305iRlL._AC_SL1100_.jpg">
+<p>أولابلكس 0</p>
+<p class="size">155 مل</p>
+<p class="desc">تقوية الجذور</p>
+<p class="price">120 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/61U0pZ-e1FL._AC_SL1500_.jpg">
+<p>K18</p>
+<p class="size">50 مل</p>
+<p class="desc">إصلاح جزيئي</p>
+<p class="price">290 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+<div class="item">
+<img src="https://m.media-amazon.com/images/I/61CIn8k1F0L._AC_SL1500_.jpg">
+<p>جيوفاني</p>
+<p class="size">50 مل</p>
+<p class="desc">للفروة الحساسة</p>
+<p class="price">58 ريال</p>
+<button class="add">إضافة</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function openSection(id){
+    document.querySelector(".main-options").style.display="none";
+    document.getElementById(id).style.display="block";
+}
+
+function closeSection(){
+    document.querySelectorAll('.products').forEach(e=>e.style.display="none");
+}
+
+function goHome(){
+    document.querySelectorAll('.products').forEach(e=>e.style.display="none");
+    document.querySelector(".main-options").style.display="flex";
+}
+</script>
+
+</body>
+</html>
